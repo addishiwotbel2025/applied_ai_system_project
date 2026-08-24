@@ -5,7 +5,7 @@ Run from the project root with:
 
     streamlit run app.py
 
-This is a thin UI over src/pipeline.py — it doesn't reimplement any
+This is a thin UI over src/pipeline.py, it doesn't reimplement any
 scoring, retrieval, or guardrail logic, it just calls recommend() and
 displays what comes back, including the guardrail disclosures and
 retrieval citations.
@@ -19,7 +19,7 @@ from src.pipeline import recommend
 from src.recommender import DEFAULT_WEIGHTS, load_songs
 from src.retrieval import CulturalIndex
 
-st.set_page_config(page_title="Music Recommender", page_icon="🎵")
+st.set_page_config(page_title="Zema - Music Recommender", page_icon="🎵")
 
 
 @st.cache_resource
@@ -33,7 +33,7 @@ songs, index = load_data()
 genres = sorted(_known_values(songs, "genre"))
 moods = sorted(_known_values(songs, "mood"))
 
-st.title("🎵 Music Recommender")
+st.title("🎵 Zema - Music Recommender")
 st.caption(
     "Content-based scoring + RAG over a Wikipedia cultural corpus, "
     "with guardrails on the input."
